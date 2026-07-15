@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VisiPyCalc</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ─── Top Bar ─────────────────────────────────────────────────────────── -->
+<header id="topbar">
+  <span id="app-title">VisiPyCalc</span>
+  <span id="sheet-name-display"></span>
+  <div id="topbar-actions">
+    <button id="btn-new"    class="tbtn">New</button>
+    <button id="btn-import" class="tbtn">Import…</button>
+    <button id="btn-export-vc"   class="tbtn">Export .VC</button>
+    <button id="btn-export-dif"  class="tbtn">Export .DIF</button>
+    <button id="btn-export-xlsx" class="tbtn">Export .XLSX</button>
+  </div>
+</header>
+
+<!-- ─── Cell Reference + Formula Bar ────────────────────────────────────── -->
+<div id="formulabar">
+  <input id="cell-ref"     type="text" readonly value="A1" />
+  <span  id="fb-sep">▸</span>
+  <input id="formula-input" type="text" placeholder="Enter value or formula…" />
+</div>
+
+<!-- ─── Spreadsheet Grid ─────────────────────────────────────────────────── -->
+<div id="grid-container">
+  <table id="grid">
+    <!-- dynamically built by app.js -->
+  </table>
+</div>
+
+<!-- ─── Status Bar ───────────────────────────────────────────────────────── -->
+<div id="statusbar">
+  <span id="status-msg">Ready</span>
+</div>
+
+<!-- ─── Hidden file input for Import ────────────────────────────────────── -->
+<input type="file" id="file-input" accept=".vc,.dif,.xlsx" style="display:none" />
+
+<!-- ─── Keyboard shortcut legend ─────────────────────────────────────────── -->
+<div id="help-bar">
+  <span>/W — col width</span> &nbsp;|&nbsp;
+  <span>/F — format</span> &nbsp;|&nbsp;
+  <span>Tab / Enter — navigate</span> &nbsp;|&nbsp;
+  <span>Del — clear cell</span> &nbsp;|&nbsp;
+  <span>F2 — edit</span>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
