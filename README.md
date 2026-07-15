@@ -95,6 +95,26 @@ visipycalc --reload
 The web interface is available at **http://localhost:8000**.  
 The interactive API docs are at **http://localhost:8000/docs**.
 
+### Terminal mode (classic CLI)
+
+VisiPyCalc also includes an interactive terminal interface inspired by original
+VisiCalc usage patterns:
+
+```bash
+# Launch terminal UI
+visipycalc --terminal
+
+# Open an existing VC/DIF/XLSX file in terminal mode
+visipycalc --terminal --file budget.vc
+```
+
+Inside terminal mode:
+
+- Arrow keys: move cell cursor
+- `Enter` / `e` / `F2`: edit current cell
+- `/`: enter slash commands (e.g. `/Q`, `/S file.vc`, `/L file.vc`, `/WA15`)
+- `q`: quit
+
 ---
 
 ## Using the Spreadsheet
