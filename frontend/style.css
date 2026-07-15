@@ -1,0 +1,185 @@
+/* ─── VisiPyCalc — VisiCalc-inspired Stylesheet ─────────────────────────── */
+
+:root {
+  --bg:        #000080;   /* classic VisiCalc blue background */
+  --fg:        #ffffff;
+  --header-bg: #0000aa;
+  --header-fg: #ffff00;   /* yellow column/row headers */
+  --cell-bg:   #000080;
+  --cell-fg:   #ffffff;
+  --sel-bg:    #ffffff;   /* selected cell */
+  --sel-fg:    #000080;
+  --border:    #0000cc;
+  --formula-bg:#000000;
+  --topbar-bg: #aaaaaa;
+  --topbar-fg: #000000;
+  --status-bg: #aaaaaa;
+  --status-fg: #000000;
+  --btn-bg:    #888888;
+  --btn-hover: #bbbbbb;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ─── Top bar ──────────────────────────────────────────────────────────── */
+#topbar {
+  background: var(--topbar-bg);
+  color: var(--topbar-fg);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px;
+  flex-shrink: 0;
+}
+
+#app-title {
+  font-weight: bold;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+#sheet-name-display {
+  font-style: italic;
+  flex: 1;
+}
+
+#topbar-actions { display: flex; gap: 6px; }
+
+.tbtn {
+  background: var(--btn-bg);
+  color: #000;
+  border: 1px solid #555;
+  padding: 2px 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+}
+.tbtn:hover { background: var(--btn-hover); }
+
+/* ─── Formula bar ──────────────────────────────────────────────────────── */
+#formulabar {
+  background: var(--formula-bg);
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  padding: 3px 6px;
+  gap: 6px;
+  flex-shrink: 0;
+  border-bottom: 1px solid #333;
+}
+
+#cell-ref {
+  width: 56px;
+  background: #222;
+  color: var(--header-fg);
+  border: 1px solid #555;
+  padding: 2px 4px;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: center;
+}
+
+#fb-sep { color: #aaa; }
+
+#formula-input {
+  flex: 1;
+  background: #111;
+  color: #fff;
+  border: 1px solid #555;
+  padding: 2px 6px;
+  font-family: inherit;
+  font-size: 13px;
+}
+#formula-input:focus { outline: none; border-color: #fff; }
+
+/* ─── Grid container ───────────────────────────────────────────────────── */
+#grid-container {
+  flex: 1;
+  overflow: auto;
+  background: var(--cell-bg);
+}
+
+#grid {
+  border-collapse: collapse;
+  table-layout: fixed;
+  min-width: 100%;
+}
+
+/* Row-header cells (leftmost column) */
+#grid .row-hdr {
+  background: var(--header-bg);
+  color: var(--header-fg);
+  text-align: right;
+  padding: 0 4px;
+  width: 40px;
+  border: 1px solid var(--border);
+  user-select: none;
+  font-weight: bold;
+}
+
+/* Column-header row */
+#grid .col-hdr {
+  background: var(--header-bg);
+  color: var(--header-fg);
+  text-align: center;
+  border: 1px solid var(--border);
+  padding: 0 2px;
+  user-select: none;
+  font-weight: bold;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* Normal cells */
+#grid td.cell {
+  border: 1px solid var(--border);
+  padding: 0 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+  color: var(--cell-fg);
+  background: var(--cell-bg);
+  height: 18px;
+  min-width: 72px;
+}
+
+#grid td.cell.selected {
+  background: var(--sel-bg);
+  color: var(--sel-fg);
+  outline: 2px solid var(--header-fg);
+  outline-offset: -2px;
+}
+
+#grid td.cell.error { color: #ff6666; }
+
+/* ─── Status bar ───────────────────────────────────────────────────────── */
+#statusbar {
+  background: var(--status-bg);
+  color: var(--status-fg);
+  padding: 2px 8px;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+/* ─── Help bar ──────────────────────────────────────────────────────────── */
+#help-bar {
+  background: #002200;
+  color: #00cc00;
+  padding: 2px 8px;
+  flex-shrink: 0;
+  font-size: 11px;
+  border-top: 1px solid #004400;
+}
