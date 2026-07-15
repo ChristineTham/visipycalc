@@ -14,7 +14,9 @@ def main() -> None:
     parser.add_argument("--host", default="127.0.0.1", help="Host to bind to (default: 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8000, help="Port to listen on (default: 8000)")
     parser.add_argument("--reload", action="store_true", help="Enable auto-reload (development)")
-    parser.add_argument("--terminal", action="store_true", help="Run terminal UI instead of web server")
+    parser.add_argument(
+        "--terminal", action="store_true", help="Run terminal UI instead of web server"
+    )
     parser.add_argument(
         "--file",
         default=None,
